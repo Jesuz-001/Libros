@@ -1,0 +1,71 @@
+*using System;
+using System.IO;
+
+class Libro
+{
+    public string Codigo { get; set; }
+    public string Titulo { get; set; }
+    public string Autor { get; set; }
+    public int Anio { get; set; }
+    public string Editorial { get; set; }
+    public int Paginas { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Libro[] libros = new Libro[5]; // Arreglo de 5 objetos
+        string archivo = "libros.txt";
+
+        // 1. Captura de datos
+        for (int i = 0; i < libros.Length; i++)
+        {
+            Console.WriteLine($"\n--- INGRESAR LIBRO {i + 1} ---");
+            libros[i] = new Libro();
+
+            Console.Write("Código: ");
+            libros[i].Codigo = Console.ReadLine();
+
+            Console.Write("Título: ");
+            libros[i].Titulo = Console.ReadLine();
+
+            Console.Write("Autor: ");
+            libros[i].Autor = Console.ReadLine();
+
+            Console.Write("Año: ");
+            libros[i].Anio = int.Parse(Console.ReadLine());
+
+            Console.Write("Editorial: ");
+            libros[i].Editorial = Console.ReadLine();
+
+            Console.Write("Número de páginas: ");
+            libros[i].Paginas = int.Parse(Console.ReadLine());
+        }
+
+        // 2. Mostrar en pantalla y 3. Guardar en archivo
+        using (StreamWriter sw = new StreamWriter(archivo))
+        {
+            Console.WriteLine("\n=================================");
+            Console.WriteLine("       DATOS REGISTRADOS         ");
+            Console.WriteLine("=================================");
+
+            for (int i = 0; i < libros.Length; i++)
+            {
+                // Formato que se imprime en consola
+                string info = $"Libro {i + 1}\n" +
+                              $"Código: {libros[i].Codigo}\n" +
+                              $"Título: {libros[i].Titulo}\n" +
+                              $"Autor: {libros[i].Autor}\n" +
+                              $"Año: {libros[i].Anio}\n" +
+                              $"Editorial: {libros[i].Editorial}\n" +
+                              $"Páginas: {libros[i].Paginas}\n";
+
+                Console.WriteLine(info); // Mostrar en pantalla
+                sw.WriteLine(info);     // Guardar en archivo .txt
+            }
+        }
+
+        Console.WriteLine("\n[✓] Datos guardados con éxito en 'libros.txt'.");
+    }
+}*
