@@ -1,5 +1,16 @@
 # Libros
 
+## Estructura y pruebas
+
+- `src/RegistroLibros`: aplicación de consola (`Libro`, `LibroLector`, `LibroFormateador`, `LibroRepositorio`, `Program`).
+- `tests/RegistroLibros.Tests`: pruebas unitarias con xUnit.
+
+```bash
+dotnet run --project src/RegistroLibros          # ejecutar la aplicación
+dotnet test                                      # ejecutar las pruebas
+dotnet test --collect:"XPlat Code Coverage"      # pruebas con cobertura
+```
+
 Nombre y Matricula de Integrantes
 
 -Johanna Hidalgo Silvestre (Lider) Matricula "25-SSON-2-007", -Jesus David Calderon (Analista) "25- SISN-2-024", -Jeury Calcaño Mejía (Programador 1) "25-SISN-2-012" -Brandon Jesús Valdez Abreu (Programador 2) "25-SISN-2-043"
